@@ -11,6 +11,46 @@
   display: flex;
   flex-direction: column;
 }
+
+a.card--movie {
+  outline: none;
+
+  .card {
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .title {
+    transition: color 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    .card {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .title {
+      color: var(--color-link-hover);
+    }
+  }
+
+  &:focus-visible .card {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover .card,
+    &:focus-visible .card {
+      transform: translateY(-4px);
+    }
+  }
+}
+
 .content {
   padding-block-start: var(--card-padding);
 }
