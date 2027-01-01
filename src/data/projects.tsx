@@ -1,4 +1,4 @@
-import { Leaf, Accessibility, Palette } from "lucide-react";
+import { Accessibility, Palette, Film } from "lucide-react";
 
 export const projects = [
   {
@@ -16,19 +16,19 @@ export const projects = [
     },
   },
   {
-    title: "Plant Hub",
-    icon: <Leaf />,
-    description: "A plant care dashboard for tracking plants, watering schedules, and care notes.",
+    title: "Movie Library",
+    icon: <Film />,
+    description:
+      "A browsable collection of more than 600 movies, with posters, ratings, cast, and plot details for each film.",
     link: {
-      title: "Learn more about my plans",
-      url: "/projects/plant-hub",
+      title: "Browse the movies",
+      url: "/projects/movies",
     },
     image: {
-      url: "./images/rubber-plant.png",
+      url: "/images/movie-clapperboard.svg",
       alt: "",
     },
   },
-
   {
     title: "Design System",
     icon: <Palette />,

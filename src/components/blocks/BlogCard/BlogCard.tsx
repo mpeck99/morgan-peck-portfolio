@@ -23,7 +23,7 @@ export default function BlogCard({
   thumbnail,
 }: BlogCardProps) {
   return (
-    <Card className={styles["card--post"]}>
+    <Card className={`${styles["card--post"]} reveal`}>
       <div className={styles.meta}>
         <time className={styles.date} dateTime={date}>
           {formatDate(date)}

@@ -1,3 +1,9 @@
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+
 .hero-banner {
   max-width: 1920px;
 
@@ -9,6 +15,14 @@
   gap: var(--space-2xl);
   grid-template-columns: 1.5fr 1fr;
   align-items: center;
+
+  h1 {
+    width: 15ch;
+
+    overflow: hidden;
+    white-space: nowrap;
+    animation: type 2s steps(15) forwards;
+  }
 }
 
 .content {

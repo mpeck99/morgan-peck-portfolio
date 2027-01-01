@@ -44,7 +44,11 @@ export default function MovieHeroBanner({ movies }: { movies: Movie[] }) {
           </span>
         </p>
         {movie.plot && <p className={styles["plot"]}>{movie.plot}</p>}
-        {movie.imdbID && <Button href={`/projects/movies/${movie.imdbID}`}>View details</Button>}
+        {movie.imdbID && (
+          <Button href={`/projects/movies/${movie.imdbID}`}>
+            View details<span className="sr-only"> about {movie.title}</span>
+          </Button>
+        )}
       </div>
       {movie.backdrop && (
         <img src={movie.backdrop} alt="" aria-hidden="true" className={styles.backdrop} />

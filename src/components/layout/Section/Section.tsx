@@ -6,7 +6,7 @@ interface SectionProps {
 
 export default function Section({ children, ariaLabel, ariaLabelledby }: SectionProps) {
   return (
-    <section className="section" aria-label={ariaLabel} aria-labelledby={ariaLabelledby}>
+    <section className="section reveal" aria-label={ariaLabel} aria-labelledby={ariaLabelledby}>
       {children}
     </section>
   );

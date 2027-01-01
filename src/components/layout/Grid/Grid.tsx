@@ -3,5 +3,5 @@ interface GridProps {
 }
 
 export default function Grid({ children }: GridProps) {
-  return <div className="grid">{children}</div>;
+  return <div className="grid reveal">{children}</div>;
 }

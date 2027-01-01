@@ -26,7 +26,7 @@ export default function ProjectCard({
   index,
 }: ProjectCardProps) {
   return (
-    <Card className={styles["card--project"]}>
+    <Card className={`${styles["card--project"]} reveal`}>
       {icon && <div className={styles.icon}>{icon}</div>}
       <h3 className={styles.title}>{title}</h3>
       {description && <p className={styles.description}>{description}</p>}

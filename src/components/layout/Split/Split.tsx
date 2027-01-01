@@ -3,5 +3,5 @@ interface SplitProps {
 }
 
 export default function Split({ children }: SplitProps) {
-  return <div className="split">{children}</div>;
+  return <div className="split reveal">{children}</div>;
 }

@@ -3,5 +3,5 @@ interface ContainerProps {
 }
 
 export default function Container({ children }: ContainerProps) {
-  return <div className="container">{children}</div>;
+  return <div className="container reveal">{children}</div>;
 }
