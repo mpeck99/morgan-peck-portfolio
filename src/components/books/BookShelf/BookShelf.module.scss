@@ -1,37 +1,62 @@
+@use "@/styles/mixins" as *;
+
 .shelf {
   margin-block-start: var(--space-3xl);
 }
 
 .books {
-  list-style: none;
-  margin: var(--space-lg) 0 0;
-  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-  gap: var(--space-xl);
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-3xl) var(--space-xl);
+  padding: 0 var(--space-sm) var(--space-lg);
+  overflow-x: clip;
+
+  list-style: none;
+
+  margin: var(--space-lg) 0 0;
 }
 
 .book {
   display: flex;
   align-items: flex-start;
   gap: var(--space-lg);
-}
 
-.open {
-  grid-column: span 3;
+  position: relative;
+
+  &::after {
+    content: "";
+    width: 100vw;
+    height: 0.75rem;
+
+    position: absolute;
+    top: 108%;
+    left: calc(-1 * var(--space-sm));
+
+    background: var(--color-primary);
+    box-shadow: 0 4px 6px rgb(0 0 0 / 0.25);
+  }
 }
 
 .cover {
-  flex: 0 0 9rem;
-  aspect-ratio: 2 / 3;
   display: grid;
+  flex: 0 0 10rem;
+  aspect-ratio: 2 / 3;
   place-items: center;
-  padding: var(--space-sm);
+
   text-align: center;
   color: var(--color-text-primary);
-  background: var(--color-background-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background: none;
+  border: none;
+
+  img {
+    max-width: 10rem;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: var(--radius-md);
+  }
 }
 
 button.cover {
@@ -47,16 +72,13 @@ button.cover {
   }
 }
 
-.details {
-  display: grid;
-  gap: var(--space-2xs);
-}
-
 .modal {
   width: min(75%, calc(100% - 2rem));
+
   margin: auto;
   padding: 0;
   overflow: hidden;
+
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -73,24 +95,29 @@ html:has(.modal[open]) {
 }
 
 .modalContent {
-  display: flow-root;
   max-height: 85dvh;
+
+  display: flow-root;
+
   padding: var(--space-xl);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .close {
+  width: 2.75rem;
+  height: 2.75rem;
+
   position: sticky;
   top: 0;
   z-index: 1;
   float: right;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+
   margin-inline-start: var(--space-sm);
   padding: 0;
+
   color: var(--color-text-primary);
   background: var(--color-background-subtle);
   border: 1px solid var(--color-border);
@@ -108,38 +135,33 @@ html:has(.modal[open]) {
 }
 
 .modalCover {
-  float: left;
   width: 10rem;
   height: auto;
+
+  float: left;
+
   margin-inline-end: var(--space-xl);
   border-radius: var(--radius-md);
 }
 
 .modalDetails {
   display: grid;
+
   gap: var(--space-xs);
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 640px) {
+@include bp-max(sm) {
   .modalContent {
     padding: var(--space-lg);
   }
 
   .modalCover {
+    width: 8rem;
+
     float: none;
     display: block;
-    width: 8rem;
+
     margin: 0 0 var(--space-lg);
-  }
-
-  .open {
-    grid-column: 1 / -1;
-    flex-direction: column;
-  }
-
-  .open .cover {
-    flex: none;
-    width: 9rem;
   }
 }

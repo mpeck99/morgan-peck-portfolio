@@ -1,3 +1,11 @@
+@use "@/styles/mixins" as *;
+
+//---------------------------------
+//===---------------------------===
+// Hero Banner
+//===---------------------------===
+//---------------------------------
+
 @keyframes type {
   from {
     width: 0;
@@ -18,10 +26,17 @@
 
   h1 {
     width: 15ch;
+    max-width: 100%;
 
     overflow: hidden;
     white-space: nowrap;
     animation: type 2s steps(15) forwards;
+  }
+
+  & + :global(.section) {
+    @include bp-max(md) {
+      padding-block-start: 1rem;
+    }
   }
 }
 
@@ -35,7 +50,17 @@
   max-width: 35vw;
   width: 100%;
 
+  display: flex;
   justify-self: center;
+
+  img {
+    max-width: 25rem;
+
+    margin: 0 auto;
+    @include bp(lg) {
+      max-width: 35rem;
+    }
+  }
 }
 
 .tagline {
@@ -49,7 +74,7 @@
 
 @media (max-width: 768px) {
   .hero-banner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-inline: var(--space-lg);
     padding-block: var(--space-xl);
   }

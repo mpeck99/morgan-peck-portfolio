@@ -1,3 +1,5 @@
+@use "@/styles/mixins" as *;
+
 .movie-grid {
   max-width: 1440px;
   margin-inline: auto;
@@ -8,19 +10,19 @@
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-xl);
 
-  @media (max-width: 1280px) {
+  @include bp-max(xl) {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  @media (max-width: 1024px) {
+  @include bp-max(lg) {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  @media (max-width: 640px) {
+  @include bp-max(sm) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (max-width: 400px) {
+  @include bp-max(xs) {
     grid-template-columns: repeat(1, 1fr);
   }
 }

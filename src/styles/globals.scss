@@ -125,7 +125,7 @@ main {
   flex-wrap: wrap;
   gap: var(--space-xl);
   > * {
-    flex: 1 0 25rem;
+    flex: 1 0 min(100%, 25rem);
   }
 }
 
@@ -156,10 +156,11 @@ h6 {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
   color: var(--color-text-primary);
+  overflow-wrap: break-word;
 }
 
 h1 {
-  font-size: var(--font-size-3xl);
+  font-size: clamp(2rem, 11vw, var(--font-size-3xl));
 }
 
 h2 {
