@@ -1,0 +1,244 @@
+//===-----------------===
+// About page
+//===-----------------===
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+
+  max-width: 65ch;
+}
+
+.lead {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+}
+
+.photo {
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+
+  justify-self: center;
+
+  color: var(--color-text-secondary);
+
+  background: var(--color-background-subtle);
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-xl);
+
+  svg {
+    width: 5rem;
+    height: 5rem;
+    color: var(--color-primary);
+  }
+}
+
+.portrait {
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 1;
+
+  justify-self: center;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-xl);
+}
+
+.callout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-lg) var(--space-4xl);
+
+  padding: var(--space-3xl);
+
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-primary) 18%, var(--color-surface)),
+    color-mix(in srgb, var(--color-accent) 18%, var(--color-surface))
+  );
+  border-radius: var(--radius-xl);
+
+  h2 {
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 65ch;
+    color: var(--color-text-primary);
+  }
+}
+
+.calloutBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+.card {
+  --card-padding: var(--space-lg);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.icon {
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  padding: var(--space-2xs);
+
+  color: var(--color-primary);
+
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  li {
+    padding-inline: var(--space-xs);
+    padding-block: var(--space-3xs);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    background: var(--color-background-subtle);
+    border-radius: var(--radius-full);
+  }
+}
+
+.certification {
+  --card-padding: var(--space-lg);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+
+  h3 {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-2xl);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  h3 {
+    margin-block: var(--space-xs) var(--space-3xs);
+    font-size: var(--font-size-lg);
+  }
+}
+
+.interestIcon svg {
+  display: block;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  color: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+
+  position: relative;
+
+  padding: var(--space-3xl);
+
+  border-radius: var(--radius-xl);
+
+  // Gradient outline, matching the Badge component
+  &::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    padding: 2px;
+    border-radius: inherit;
+
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-accent-alt),
+      var(--color-accent)
+    );
+
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+  }
+}
+
+.credits {
+  font-size: var(--font-size-xs);
+
+  h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  ul {
+    margin-block: var(--space-xs) 0;
+    padding-inline-start: var(--space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .callout,
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .callout,
+  .contact {
+    padding: var(--space-lg);
+  }
+}
