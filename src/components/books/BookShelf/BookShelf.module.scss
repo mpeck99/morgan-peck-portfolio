@@ -1,0 +1,145 @@
+.shelf {
+  margin-block-start: var(--space-3xl);
+}
+
+.books {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-xl);
+}
+
+.book {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.open {
+  grid-column: span 3;
+}
+
+.cover {
+  flex: 0 0 9rem;
+  aspect-ratio: 2 / 3;
+  display: grid;
+  place-items: center;
+  padding: var(--space-sm);
+  text-align: center;
+  color: var(--color-text-primary);
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+button.cover {
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.details {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.modal {
+  width: min(75%, calc(100% - 2rem));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+}
+
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.modalContent {
+  display: flow-root;
+  max-height: 85dvh;
+  padding: var(--space-xl);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: var(--space-sm);
+  padding: 0;
+  color: var(--color-text-primary);
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.modalCover {
+  float: left;
+  width: 10rem;
+  height: auto;
+  margin-inline-end: var(--space-xl);
+  border-radius: var(--radius-md);
+}
+
+.modalDetails {
+  display: grid;
+  gap: var(--space-xs);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .modalContent {
+    padding: var(--space-lg);
+  }
+
+  .modalCover {
+    float: none;
+    display: block;
+    width: 8rem;
+    margin: 0 0 var(--space-lg);
+  }
+
+  .open {
+    grid-column: 1 / -1;
+    flex-direction: column;
+  }
+
+  .open .cover {
+    flex: none;
+    width: 9rem;
+  }
+}

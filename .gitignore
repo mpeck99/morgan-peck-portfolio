@@ -42,3 +42,6 @@ next-env.d.ts
 
 scripts/movie-fetch-report.json
 scripts/omdb-audit-report.json
+
+# Goodreads export (can contain private notes)
+scripts/data/goodreads*.csv
